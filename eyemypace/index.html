@@ -18,15 +18,16 @@
 </header>
 
 <!--
-  スクリーンショットを足すときは、各 <article class="feature"> の中の <figure class="shot"> に画像を入れる。例：
-  <figure class="shot"><img src="images/shoot.png" alt="撮影画面" loading="lazy"></figure>
-  画像は images/ に置く。日本語と英語で同じ画像を使ってよい。
+  スクリーンショット（B-117）：ストア画像（design/store/screenshots/final/）を縮めて images/store_*.jpg、全画面用の大きなものを images/full/ に置いたもの。
+  どの画像も同じ大きさの縦長のカード（9:16）。1枚は真ん中に、2枚以上は <figure class="shot carousel"> で横にスワイプ。
+  <a class="slide"> を押すと全画面で開く（同じ figure の画像は全画面でも左右に送れる）。日本語と英語で同じ画像を使う。
+  パソコンの幅では、画像のある章は文章と画像の2カラムにし、章ごとに左右を入れ替える（lp.css のいちばん下）。
 -->
 
 <section id="ja" lang="ja" class="lang-section">
-  <section class="part" aria-label="What">
-    <p class="part-label">What</p>
-    <h1 class="tagline">目に映るものをマイペースにつなぐ<br>スナップムービーカメラ「eyemypace」</h1>
+  <section class="part what" aria-label="What">
+    <h1 class="tagline">目に映るものを<br>マイペースにつなぐ<br>スナップムービーカメラ「eyemypace」</h1>
+    <figure class="shot lead-shot"><a class="slide tall" href="images/full/store_01_mypace.jpg"><img src="images/store_01_mypace.jpg" alt="目に映るものをマイペースにつなぐ スナップムービーカメラ「eyemypace」"></a></figure>
     <div class="prose">
     <p>eyemypace（アイマイペース）は、“遊びながら撮り”を楽しむスナップムービーカメラです。</p>
     <p>eye my〜曖昧に〜、my pace〜マイペースに〜</p>
@@ -38,22 +39,20 @@
   <section class="part" aria-label="Why">
     <p class="part-label">Why</p>
     <div class="prose">
-    <p>数秒ずつ撮るだけで、その日の遊びが1本の動画になるスナップムービーが好きで、これまでたくさん作ってきました。</p>
-    <p>ただ、Nothing Phone が使いたくてAndroidに乗り換えたら、よく使っていたアプリが Google Play ストアにありませんでした。<br>
-        いくつか試してもちょうど良いアプリが見つからず、自分で作ることにしました。</p>
-    <p>はじめは簡単な機能で使い始めたのですが、使っているうちに「あれもしたい、これもしたい」と自分の遊び方にあわせてカスタマイズしていくうちに、元々使っていたアプリとも違ったスタイルのアプリになりました。</p>
+    <p>数秒ずつ撮ってつなぐと、その日の遊びが1本の動画になるスナップムービーが好きで、これまでたくさん作ってきました。</p>
+    <p>ただ、Nothing Phone が使いたくなり、長年使っていたiPhoneからAndroidに乗り換えたら、お気に入りのスナップムービーアプリが Google Play ストアになかったので、DIY精神で自分で作ってみることにしました。</p>
     <p>山や町を歩く時は、目に止まるものを見つけるたびに小まめに撮りたい。<br>
         バイクや自転車に乗っている時は一定間隔で撮り続けたい。<br>
         旅行中は自由気ままに色んな撮り方を楽しみたい。<br>
-        デザインのリファレンスを探しに出た時は、色んな角度や動きで体験を記録したい。</p>
-    <p>そのときの遊び方や気分にあわせて、色んな撮り方でクリップを撮りためることができ、あとから編集が簡単にできること。<br>
-        そんな自分の遊び方や生活にフィットするカメラとして、eyemypace は誕生しました。</p>
-    <p>似た趣味や同じような楽しみ方を求める人がいたら、きっとフィットすると思いますよ。</p>
+        デザインリファレンスを探している時は、ただただ記録したい。</p>
+    <p>色んな撮り方でクリップを撮りため、あとから編集が簡単にできること。<br>
+        欲しい機能をつけていったら「eyemypace」になってました。</p>
+    <p>似た趣味や同じような楽しみ方を求める人がいたら、使ってみてもらいたいです。</p>
     </div>
   </section>
   <section class="part" aria-label="How">
     <p class="part-label">How</p>
-    <div class="prose">
+    <div class="prose intro">
     <p>その日の遊び方にあわせて、撮り方を切り替えられます。</p>
     </div>
     <article class="feature">
@@ -62,12 +61,14 @@
         <h2><span class="emoji" aria-hidden="true">👀</span>歩きながら、ちょっと撮る</h2>
         <p>山や町を歩く日に。</p>
         <p class="voice">「面白いものをちょっとずつ撮りたい」</p>
-        <p>シャッターは押している間だけ撮れて、ちょんとタップすれば決めた秒数だけ撮れます。</p>
-        <p>秒数を決めて撮り始めても、そのまま押し続ければ延長できるので、「あ、もうちょっと撮りたい」という瞬間をカバーできます。</p>
+        <p>シャッターは押している間だけ撮れて、タップすれば設定した秒数だけ撮れます。</p>
+        <p>秒数を決めて撮り始めても、そのまま押し続ければ延長できるので、「あ、もうちょっと撮りたい」という瞬間もカバーできます。</p>
         <p>普通の動画として長く撮りたいときは、押したまま横に滑らせれば、指を離しても撮影が続きます。</p>
         <p>止めたあとも少しだけ余分に撮っているので、つなぎ目で音がブツッと切れず、クリップが自然につながります。</p>
       </div>
-      <figure class="shot"></figure>
+      <figure class="shot">
+        <a class="slide tall" href="images/full/store_02_justshoot.jpg"><img src="images/store_02_justshoot.jpg" alt="歩きながら、ちょっと撮る" loading="lazy"></a>
+      </figure>
     </article>
     <article class="feature">
       <div class="text">
@@ -78,7 +79,9 @@
         <p>撮る秒数とインターバルの間隔を決めておけば、あとはアプリが自動で撮ってくれます。</p>
         <p>ナビアプリを使っているときは、カメラを画面のすみに小窓で出しておけるので、いつ撮るかも横目で確認できます。</p>
       </div>
-      <figure class="shot"></figure>
+      <figure class="shot">
+        <a class="slide tall" href="images/full/store_03_interval.jpg"><img src="images/store_03_interval.jpg" alt="走りながら、一定のペースで撮り続ける" loading="lazy"></a>
+      </figure>
     </article>
     <article class="feature">
       <div class="text">
@@ -87,9 +90,11 @@
         <p>旅の日に。</p>
         <p>「3時間くらい遊ぶから、1分くらいの動画にしたい」という時にはアプリが撮るペースを教えてくれます。</p>
         <p>ほどよいタイミングで「そろそろ撮りな」と知らせてくれるので、自分では撮らなかったような瞬間が残るのも面白いところです。</p>
-        <p>ペナルティや強制力はないので、あくまでもペースを教えてくれるだけです。</p>
+        <p>無視してもペナルティや強制力はなく、あくまでもペースを教えてくれるだけです。</p>
       </div>
-      <figure class="shot"></figure>
+      <figure class="shot">
+        <a class="slide tall" href="images/full/store_04_playful.jpg"><img src="images/store_04_playful.jpg" alt="遊びながら、いろんな撮り方を楽しむ" loading="lazy"></a>
+      </figure>
     </article>
     <article class="feature">
       <div class="text">
@@ -98,16 +103,20 @@
         <p class="voice">「そのままでも良いんだけど、ちょっといじりたい」</p>
         <p>撮ったクリップは自然とつながるので、それだけでもそれなりに良い感じです。</p>
         <p>でも、不要なシーンを削ったり、傾きを直したり、トリミングを変えたり、ちょっとしたブラッシュアップは簡単にできます。</p>
-        <p>クリップのSkipやぼかしなど、使いたい用途や渡したい相手に配慮した動画も書き出せます。</p>
         <p>フィルターは撮影時にも編集時にも変えられるし、タイムスタンプを入れれば、いつどんな過ごし方をしていたかもあとから分かります。</p>
         <p>プロジェクトごと複製もできるので、複数のバージョンを作り分けるのも簡単です。</p>
+        <p>クリップのSkipやぼかしなど使えば、SNS公開用にプライベートな部分を削ったバージョンを書き出し分けることもできます。</p>
         <p>自分で好きなフォントやBGMを追加できますが、使用用途と権利関係は確認の上、ご使用ください。</p>
       </div>
-      <figure class="shot"></figure>
+      <figure class="shot carousel">
+        <a class="slide tall" href="images/full/store_05_stamp.jpg"><img src="images/store_05_stamp.jpg" alt="あとから、気楽に整える（日付の写し込み）" loading="lazy"></a>
+        <a class="slide tall" href="images/full/store_06_project.jpg"><img src="images/store_06_project.jpg" alt="あとから、気楽に整える（プロジェクトの一覧）" loading="lazy"></a>
+      </figure>
     </article>
   </section>
   <section class="part" aria-label="Stance">
     <p class="part-label">Stance</p>
+    <p class="part-sub">個人の趣味でできる範囲の開発ポリシーです</p>
     <article class="feature">
       <div class="text">
         <h2><span class="emoji" aria-hidden="true">🔒</span>クラウド機能はないです</h2>
@@ -128,20 +137,12 @@
       </div>
     </article>
   </section>
-  <section class="part closing">
-    <div class="prose">
-    <p>eyemypace では、ちゃんと撮ろうとしなくて大丈夫です。</p>
-    <p>目に映るものや、心動いた瞬間を、片手間で撮っていくだけ。</p>
-    <p>目の前の遊びもちゃんと楽しんできてください 🎈</p>
-    </div>
-    <p class="sign">——Hama</p>
-  </section>
 </section>
 
 <section id="en" lang="en" class="lang-section">
-  <section class="part" aria-label="What">
-    <p class="part-label">What</p>
+  <section class="part what" aria-label="What">
     <h1 class="tagline">Stringing together what you see, at your own pace<br>eyemypace, the snap movie camera</h1>
+    <figure class="shot lead-shot"><a class="slide tall" href="images/full/store_01_mypace.jpg"><img src="images/store_01_mypace.jpg" alt="Stringing together what you see, at your own pace — eyemypace, the snap movie camera"></a></figure>
     <div class="prose">
     <p>eyemypace is a snap movie camera for enjoying “shooting while you play.”</p>
     <p>eye my — from aimai, Japanese for “loosely.” my pace — at your own pace.</p>
@@ -153,22 +154,20 @@
   <section class="part" aria-label="Why">
     <p class="part-label">Why</p>
     <div class="prose">
-    <p>I love snap movies, where shooting a few seconds at a time turns a day of play into one video, and I’ve made a lot of them.</p>
-    <p>But when I switched to Android because I wanted a Nothing Phone, the app I used to use wasn’t on the Google Play Store.<br>
-        I tried a few others but couldn’t find one that fit, so I decided to make my own.</p>
-    <p>It started with just the basics, but as I used it, I kept thinking “I want to do this, and that too,” and customized it to the way I play — until it became a different style of app from the one I used before.</p>
+    <p>I love snap movies, where shooting a few seconds at a time and stringing them together turns a day of play into one video, and I’ve made a lot of them.</p>
+    <p>But when I wanted a Nothing Phone and switched to Android from the iPhone I’d used for years, my favorite snap movie app wasn’t on the Google Play Store, so in a DIY spirit, I decided to try making my own.</p>
     <p>When I walk in the mountains or around town, I want to shoot a little whenever something catches my eye.<br>
         When I’m on a motorbike or a bicycle, I want to keep shooting at a steady interval.<br>
         When I’m traveling, I want to freely enjoy all kinds of ways to shoot.<br>
-        When I go out looking for design references, I want to record the experience from different angles and with different movement.</p>
-    <p>Being able to collect clips in different ways to match how I’m playing and how I feel, and to edit them easily afterward.<br>
-        eyemypace was born as a camera that fits the way I play and live like that.</p>
-    <p>If you have similar hobbies, or like to enjoy things the same way, I think it’ll fit you too.</p>
+        When I’m looking for design references, I just want to record.</p>
+    <p>Collecting clips in all kinds of ways, and editing them easily afterward.<br>
+        I kept adding the features I wanted, and it turned into “eyemypace.”</p>
+    <p>If you have similar hobbies, or like to enjoy things the same way, I’d love for you to try it.</p>
     </div>
   </section>
   <section class="part" aria-label="How">
     <p class="part-label">How</p>
-    <div class="prose">
+    <div class="prose intro">
     <p>Switch how you shoot to match how you’re playing that day.</p>
     </div>
     <article class="feature">
@@ -182,7 +181,9 @@
         <p>To shoot longer, like a regular video, slide sideways while holding, and it keeps recording after you let go.</p>
         <p>It also records a little extra after you stop, so the sound doesn’t cut off abruptly at the joins, and the clips flow naturally into each other.</p>
       </div>
-      <figure class="shot"></figure>
+      <figure class="shot">
+        <a class="slide tall" href="images/full/store_02_justshoot.jpg"><img src="images/store_02_justshoot.jpg" alt="Shoot a little as you walk" loading="lazy"></a>
+      </figure>
     </article>
     <article class="feature">
       <div class="text">
@@ -193,7 +194,9 @@
         <p>Set how long each shot is and the interval between them, and the app does the shooting for you.</p>
         <p>While you’re using a navigation app, you can keep the camera in a small window in the corner of the screen, so you can check when it’s about to shoot out of the corner of your eye.</p>
       </div>
-      <figure class="shot"></figure>
+      <figure class="shot">
+        <a class="slide tall" href="images/full/store_03_interval.jpg"><img src="images/store_03_interval.jpg" alt="Keep shooting at a steady pace as you ride" loading="lazy"></a>
+      </figure>
     </article>
     <article class="feature">
       <div class="text">
@@ -202,9 +205,11 @@
         <p>For travel days.</p>
         <p>“I’ll be out for about 3 hours, and I want a movie around a minute long.” For times like that, the app tells you the pace to shoot at.</p>
         <p>It nudges you with a “go on, take one” at just about the right moments, so part of the fun is ending up with moments you wouldn’t have shot yourself.</p>
-        <p>There are no penalties and nothing forces you — it just tells you the pace.</p>
+        <p>Even if you ignore it, there are no penalties and nothing forces you — it just tells you the pace.</p>
       </div>
-      <figure class="shot"></figure>
+      <figure class="shot">
+        <a class="slide tall" href="images/full/store_04_playful.jpg"><img src="images/store_04_playful.jpg" alt="Enjoy different ways of shooting as you play" loading="lazy"></a>
+      </figure>
     </article>
     <article class="feature">
       <div class="text">
@@ -213,16 +218,20 @@
         <p class="voice">“It’s fine as is, but I’d like to tweak it a little.”</p>
         <p>Your clips join up naturally, so even as is, it looks reasonably good.</p>
         <p>But small touch-ups — cutting scenes you don’t need, straightening a tilt, changing the crop — are easy.</p>
-        <p>With things like skipping clips and blurring, you can also export videos that suit what they’re for and who you’ll share them with.</p>
         <p>You can change filters while shooting or while editing, and if you add a timestamp, you’ll know later when you were doing what.</p>
         <p>You can duplicate a whole project too, so making several versions is easy.</p>
+        <p>With Skip and blur, you can also export a separate version for social media with the private parts taken out.</p>
         <p>You can add your own fonts and music, but please check how you’ll use them and their rights first.</p>
       </div>
-      <figure class="shot"></figure>
+      <figure class="shot carousel">
+        <a class="slide tall" href="images/full/store_05_stamp.jpg"><img src="images/store_05_stamp.jpg" alt="Tidy up later, no fuss (date stamp)" loading="lazy"></a>
+        <a class="slide tall" href="images/full/store_06_project.jpg"><img src="images/store_06_project.jpg" alt="Tidy up later, no fuss (project list)" loading="lazy"></a>
+      </figure>
     </article>
   </section>
   <section class="part" aria-label="Stance">
     <p class="part-label">Stance</p>
+    <p class="part-sub">A development policy kept to what one person can do as a hobby.</p>
     <article class="feature">
       <div class="text">
         <h2><span class="emoji" aria-hidden="true">🔒</span>There are no cloud features</h2>
@@ -243,21 +252,27 @@
       </div>
     </article>
   </section>
-  <section class="part closing">
-    <div class="prose">
-    <p>With eyemypace, you don’t need to try to shoot properly.</p>
-    <p>Just shoot what you see and the moments that move you, on the side.</p>
-    <p>And make sure you enjoy whatever you’re out there playing at 🎈</p>
-    </div>
-    <p class="sign">——Hama</p>
-  </section>
 </section>
 
 <footer class="lp-footer">
-  <a href="notes/">Developer Notes</a>
-  <a href="privacy-policy/">プライバシーポリシー / Privacy Policy</a>
-  <a href="mailto:hamapublic.life@gmail.com">hamapublic.life@gmail.com</a>
-  <span>© 2026 Hamapublic</span>
+  <p class="lp-message" lang="ja" data-for="ja">
+    eyemypace では、ちゃんと撮ろうとしなくて大丈夫です。<br>
+    目に映るものや、心動いた瞬間を、片手間で撮っていくだけ。<br>
+    目の前の遊びもちゃんと楽しんできてください 🎈<br>
+    <span class="sign">——Hama</span>
+  </p>
+  <p class="lp-message" lang="en" data-for="en">
+    With eyemypace, you don’t need to try to shoot properly.<br>
+    Just shoot what you see and the moments that move you, on the side.<br>
+    And make sure you enjoy whatever you’re out there playing at 🎈<br>
+    <span class="sign">——Hama</span>
+  </p>
+  <div class="lp-links">
+    <a href="notes/">Developer Notes</a>
+    <a href="privacy-policy/">プライバシーポリシー / Privacy Policy</a>
+    <a href="mailto:hamapublic.life@gmail.com">hamapublic.life@gmail.com</a>
+    <span>© 2026 Hamapublic</span>
+  </div>
 </footer>
 </main>
 <!-- 右下の満ちていく丸（アプリのインターバル撮影の PaceFill と同じ形）。読み進めたぶんだけ満ちる。押すといちばん上へ -->
@@ -314,6 +329,7 @@
     var links = document.querySelectorAll('.lang a');
     function show(lang) {
       sections.forEach(function (s) { s.hidden = s.id !== lang; });
+      document.querySelectorAll('[data-for]').forEach(function (e) { e.hidden = e.dataset.for !== lang; });
       links.forEach(function (a) { a.classList.toggle('on', a.dataset.lang === lang); });
       document.documentElement.lang = lang;
     }
@@ -322,6 +338,106 @@
     });
     var hash = location.hash.replace('#', '');
     show(hash === 'ja' || hash === 'en' ? hash : ((navigator.language || 'ja').indexOf('ja') === 0 ? 'ja' : 'en'));
+  })();
+</script>
+<div class="viewer" hidden role="dialog" aria-modal="true" aria-label="Image">
+  <div class="viewer-track"></div>
+  <button type="button" class="viewer-close" aria-label="Close">
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>
+  </button>
+  <div class="shot-dots viewer-dots" aria-hidden="true"></div>
+</div>
+<script>
+  // 画像（B-117）：2枚以上はカルーセル（下の点で今の位置。押すとその画像へ）。押すと全画面で開き、同じまとまりの画像は左右に送れる
+  (function () {
+    function dotsFor(track, dots, count, slideOf) {
+      dots.innerHTML = '';
+      for (var i = 0; i < count; i++) {
+        (function (i) {
+          var d = document.createElement('span');
+          d.addEventListener('click', function (e) { e.stopPropagation(); go(i); });
+          dots.appendChild(d);
+        })(i);
+      }
+      // 右から左へ並べたカルーセル（パソコンの幅で画像が左の章）でも動くよう、位置は向きによらない形で扱う
+      function go(i) {
+        var el = slideOf(i);
+        var target = el.offsetLeft + el.offsetWidth / 2 - track.clientWidth / 2;
+        track.scrollTo({ left: getComputedStyle(track).direction === 'rtl' ? target - (track.scrollWidth - track.clientWidth) : target, behavior: 'smooth' });
+      }
+      function update() {
+        var max = track.scrollWidth - track.clientWidth;
+        var on = max > 0 ? Math.round(Math.abs(track.scrollLeft) / max * (count - 1)) : 0;
+        Array.prototype.forEach.call(dots.children, function (d, j) { d.classList.toggle('on', j === on); });
+      }
+      track.addEventListener('scroll', update, { passive: true });
+      update();
+      return update;
+    }
+    document.querySelectorAll('.shot.carousel').forEach(function (fig) {
+      var slides = fig.querySelectorAll('.slide');
+      var dots = document.createElement('div');
+      dots.className = 'shot-dots';
+      dots.setAttribute('aria-hidden', 'true');
+      // カルーセルと点を1つのまとまりにする（パソコンの幅の2カラムで、点が別の段にならないように）
+      var group = document.createElement('div');
+      group.className = 'shot-group';
+      fig.before(group);
+      group.appendChild(fig);
+      group.appendChild(dots);
+      dotsFor(fig, dots, slides.length, function (i) { return slides[i]; });
+    });
+
+    // 全画面
+    var viewer = document.querySelector('.viewer');
+    var track = viewer.querySelector('.viewer-track');
+    var vdots = viewer.querySelector('.viewer-dots');
+    var lastFocus = null;
+    function open(fig, index) {
+      var slides = fig.querySelectorAll('.slide');
+      track.innerHTML = '';
+      slides.forEach(function (a) {
+        var page = document.createElement('div');
+        page.className = 'viewer-page';
+        var img = document.createElement('img');
+        img.src = a.getAttribute('href');
+        img.alt = a.querySelector('img').alt;
+        page.appendChild(img);
+        track.appendChild(page);
+      });
+      vdots.hidden = slides.length < 2;
+      lastFocus = document.activeElement;
+      viewer.hidden = false;
+      document.documentElement.classList.add('viewing');
+      track.scrollLeft = track.clientWidth * index;
+      dotsFor(track, vdots, slides.length, function (i) { return track.children[i]; });
+      viewer.querySelector('.viewer-close').focus();
+      history.pushState({ viewer: true }, '');
+    }
+    function close(fromHistory) {
+      if (viewer.hidden) return;
+      viewer.hidden = true;
+      document.documentElement.classList.remove('viewing');
+      track.innerHTML = '';
+      if (lastFocus) lastFocus.focus();
+      if (!fromHistory && history.state && history.state.viewer) history.back();
+    }
+    document.querySelectorAll('.shot .slide').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        var fig = a.closest('.shot');
+        open(fig, Array.prototype.indexOf.call(fig.querySelectorAll('.slide'), a));
+      });
+    });
+    // 画像の外・画像そのもののタップ・✕・Esc・戻るで閉じる（左右に送るスワイプでは閉じない）
+    viewer.addEventListener('click', function (e) { if (!e.target.closest('.shot-dots')) close(false); });
+    document.addEventListener('keydown', function (e) {
+      if (viewer.hidden) return;
+      if (e.key === 'Escape') close(false);
+      if (e.key === 'ArrowRight') track.scrollBy({ left: track.clientWidth, behavior: 'smooth' });
+      if (e.key === 'ArrowLeft') track.scrollBy({ left: -track.clientWidth, behavior: 'smooth' });
+    });
+    window.addEventListener('popstate', function () { close(true); });
   })();
 </script>
 </body>

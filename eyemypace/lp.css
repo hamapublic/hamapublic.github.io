@@ -1,6 +1,6 @@
 /*
  * eyemypace の紹介ページ（共通の style.css に重ねる）。
- * 画像が入るまでは、文章を読ませるブログのような1カラム。行の長さを短めにし、行間と段落の間をゆったりとる。
+ * 文章を読ませるブログのような1カラム（画像も本文と同じ列に入れる）。行の長さを短めにし、行間と段落の間をゆったりとる。
  * 番号とラベルはアプリと同じドットの書体（Doto。OFL、fonts/doto-OFL.txt）。本文は端末の書体。
  */
 @font-face {
@@ -91,10 +91,52 @@ body { background: #000; color: var(--text); }
 /* 絵文字：画像が入るまで、見出しの頭に添える */
 .feature h2 .emoji { margin-right: .35em; }
 
-/* スクリーンショット：入れたときだけ場所をとる（本文の下に、行の長さいっぱい） */
-.shot { margin: 40px 0 0; }
-.shot:empty { display: none; }
-.shot img { display: block; width: 100%; height: auto; border-radius: 20px; }
+/* スクリーンショット（B-117。ストア画像）：どの画像も同じ大きさの縦長のカード（9:16）。
+   1枚は真ん中に、2枚以上はスマホの幅ではカルーセル。押すと全画面 */
+:root { --card: min(300px, calc((100vw - 48px) * 0.76)); }
+.shot { margin: 40px 0 0; display: flex; justify-content: center; }
+.slide {
+  display: block; flex: 0 0 auto; width: var(--card); aspect-ratio: 9 / 16;
+  background: #232323; border-radius: 16px; overflow: hidden; cursor: zoom-in;
+}
+.slide img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.shot.carousel {
+  justify-content: flex-start; gap: 12px;
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+  padding: 0 calc((100% - var(--card)) / 2);   /* 最初と最後のカードも真ん中で止まる */
+  scrollbar-width: none;
+}
+.shot.carousel::-webkit-scrollbar { display: none; }
+.shot.carousel .slide { scroll-snap-align: center; }
+.shot-dots { display: flex; gap: 8px; justify-content: center; margin-top: 16px; }
+.shot-dots span { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.22); cursor: pointer; }
+.shot-dots span.on { background: var(--accent); }
+/* カルーセルと点のまとまり */
+.shot-group { margin: 40px 0 0; }
+.shot-group > .shot { margin: 0; }
+/* ページの先頭（見出しのすぐ下） */
+.shot.lead-shot { margin: 0 0 40px; }
+
+/* 全画面（画像を押したとき） */
+html.viewing { overflow: hidden; }
+.viewer { position: fixed; inset: 0; z-index: 100; background: #000; }
+.viewer[hidden] { display: none; }
+.viewer-track {
+  position: absolute; inset: 0; display: flex;
+  overflow-x: auto; overscroll-behavior: contain; scroll-snap-type: x mandatory; scrollbar-width: none;
+}
+.viewer-track::-webkit-scrollbar { display: none; }
+.viewer-page {
+  flex: 0 0 100%; height: 100%; box-sizing: border-box; padding: 64px 16px;
+  display: flex; align-items: center; justify-content: center; scroll-snap-align: center;
+}
+.viewer-page img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 12px; cursor: zoom-out; }
+.viewer-close {
+  position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; padding: 10px;
+  border: 0; border-radius: 50%; background: rgba(255,255,255,0.1); color: #fff; cursor: pointer;
+}
+.viewer-dots { position: absolute; left: 0; right: 0; bottom: 24px; margin: 0; }
+.viewer-dots[hidden] { display: none; }
 
 .about { margin-top: 144px; }
 .lang-section .about p.num { color: var(--sub); }
@@ -108,6 +150,11 @@ body { background: #000; color: var(--text); }
   color: var(--accent); margin: 0 0 28px;
 }
 .part > .tagline { margin: 0 0 40px; }
+.lang-section .part-label { text-align: center; }
+.prose.intro p { text-align: center; }
+/* ブロックの見出しの下に添える一言（Stance） */
+.lang-section .part-sub { text-align: center; color: var(--sub); font-size: 15px; letter-spacing: .04em; line-height: 1.8; margin: -8px 0 0; }
+.part-sub + .feature { margin-top: 72px; }
 .lang-section[lang="en"] .part > .tagline { letter-spacing: 0; line-height: 1.3; }
 /* 本文：1文ごとに改行し、段落の間をあけて余白を多く */
 .prose p, .part .feature p:not(.num) {
@@ -124,14 +171,24 @@ body { background: #000; color: var(--text); }
 .part .feature { margin-top: 96px; }
 .part .prose + .feature { margin-top: 88px; }
 .part .feature .num { margin-bottom: 18px; }
-.closing .prose p { color: var(--text); }
-.sign { margin: 40px 0 0; color: var(--sub); font-size: 17px; letter-spacing: .04em; }
 
 /* ── 終わり ── */
+/* 左に開発者からの小さなメッセージ、右にリンクとコピーライト（スマホの幅では、メッセージの下にリンクを左揃えで） */
 .lp-footer {
-  display: flex; flex-direction: column; gap: 10px; align-items: flex-start;
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 32px 48px; flex-wrap: wrap;
   margin-top: 144px; font-size: 14px; color: var(--faint);
 }
+.lp-links { display: flex; flex-direction: column; gap: 10px; align-items: flex-end; text-align: right; margin-left: auto; }
+.lp-message {
+  margin: 0; text-align: left;
+  font-size: 13px; line-height: 1.9; letter-spacing: .03em; color: var(--sub);
+}
+.lp-message[hidden] { display: none; }
+/* スマホの幅：リンクとコピーライトは、メッセージの下に左揃えで */
+@media (max-width: 640px) {
+  .lp-links { align-items: flex-start; text-align: left; margin-left: 0; }
+}
+.lp-message .sign { display: inline-block; margin-top: 8px; color: var(--faint); }
 .lp-footer a { color: var(--sub); text-decoration: none; }
 .lp-footer a:hover { color: var(--text); }
 
@@ -143,7 +200,7 @@ body { background: #000; color: var(--text); }
   .lead { font-size: 17px; }
   .tagline { margin-top: 56px; }
   .feature { margin-top: 88px; }
-  .prose p, .part .feature p:not(.num), .sign { font-size: 16px; }
+  .prose p, .part .feature p:not(.num) { font-size: 16px; }
   .part { margin-top: 112px; }
   .part:first-child { margin-top: 56px; }
   .part .feature { margin-top: 80px; }
@@ -158,4 +215,51 @@ body { background: #000; color: var(--text); }
 .pace canvas { width: 52px; height: 52px; display: block; }
 @media (max-width: 480px) {
   .pace { right: 16px; bottom: 16px; }
+}
+
+/* ── スマホの幅：カルーセルは画面の端まで流す（B-117） ── */
+@media (max-width: 640px) {
+  .shot.carousel { margin-left: -24px; margin-right: -24px; padding: 0 calc((100% + 48px - var(--card)) / 2); }
+}
+
+/* ── パソコンの幅：画像のある章は2カラム、章ごとに左右を入れ替える（B-117） ── */
+@media (min-width: 960px) {
+  .lp { max-width: calc(1120px + 48px); }
+  /* 文章だけのところは、今までどおりの行の長さ */
+  .prose, .part .feature .text, .tagline { max-width: var(--measure); }
+
+  .part .feature:has(.shot) {
+    display: grid; grid-template-columns: 1fr 1fr; column-gap: 96px; align-items: center;
+  }
+  .part .feature:has(.shot) > .text + * { margin: 0; }
+  /* 2枚の章（04）：文章を真ん中の列に、その下に2枚を真ん中に並べる（パソコンの幅ではカルーセルにしない） */
+  .part .feature:has(.shot.carousel) { display: block; }
+  .part .feature:has(.shot.carousel) > .text { margin: 0 auto; }
+  .part .feature:has(.shot.carousel) > .shot-group { margin: 56px 0 0; }
+  .shot.carousel { justify-content: center; gap: 24px; overflow: visible; padding: 0; scroll-snap-type: none; }
+  .shot-group .shot-dots { display: none; }
+  .part .feature:has(.shot) > *, .part.what > * { min-width: 0; }   /* カルーセルが列の幅をこえて広がらないように */
+  /* 偶数番目の章は、画像を左に */
+  .part .feature:has(.shot):nth-of-type(even) > .text + * { order: -1; }
+  .part .feature:has(.shot):nth-of-type(even) .text { justify-self: end; }
+  .part .feature { margin-top: 144px; }
+
+  /* 文章だけのところ（Why・How の前置き・おわり）は、行の長さのまま真ん中に置く（文は左揃え） */
+  .part:not(.what) > .prose { margin-left: auto; margin-right: auto; }
+  /* Stance：画像のない2つの章を左右に並べる */
+  .part[aria-label="Stance"] { display: grid; grid-template-columns: 1fr 1fr; column-gap: 96px; }
+  .part[aria-label="Stance"] > .part-label, .part[aria-label="Stance"] > .part-sub { grid-column: 1 / -1; }
+  .part[aria-label="Stance"] > .part-sub { margin-bottom: 72px; }
+  .part[aria-label="Stance"] > .feature { margin-top: 0; }
+  .part .prose + .feature { margin-top: 112px; }
+
+  /* What（見出しのラベルは付けない）：キャッチコピーと本文を左、ページの先頭の画像を右に */
+  .part.what {
+    display: grid; grid-template-columns: 1fr 1fr; column-gap: 96px;
+    grid-template-areas: ". shot" "title shot" "prose shot" ". shot";
+    grid-template-rows: 1fr auto auto 1fr;   /* 見出しと本文を、画像の高さの中で上下の真ん中に */
+  }
+  .part.what > .tagline { grid-area: title; font-size: 40px; }
+  .part.what > .prose { grid-area: prose; }
+  .part.what > .shot.lead-shot { grid-area: shot; margin: 0; align-self: center; }
 }
