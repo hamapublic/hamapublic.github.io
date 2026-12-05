@@ -33,7 +33,8 @@
 <!--
   スクリーンショット（B-117）：ストア画像（design/store/screenshots/final/）を縮めて images/store_*.jpg、全画面用の大きなものを images/full/ に置いたもの。
   どの画像も同じ大きさの縦長のカード（9:16）。1枚は真ん中に、2枚以上は <figure class="shot carousel"> で横にスワイプ。
-  <a class="slide"> を押すと全画面で開く（同じ figure の画像は全画面でも左右に送れる）。日本語と英語で同じ画像を使う。
+  <a class="slide"> を押すと全画面で開く（同じ figure の画像は全画面でも左右に送れる）。
+  サンプル動画（videos/。アプリで書き出したものを 720p に縮めた）は <a class="slide … video">：見えている間だけ音なしでくり返し再生し、押すと全画面で音ありで再生。日本語と英語で同じ画像を使う。
   パソコンの幅では、画像のある章は文章と画像の2カラムにし、章ごとに左右を入れ替える（lp.css のいちばん下）。
 -->
 
@@ -48,6 +49,7 @@
         目に映るものを気ままに撮るだけで、プレイフルなムービーに仕上がります。</p>
     <p>自分が心地よいと感じた瞬間がつながり、心満たされるカメラを目指しました🌕️</p>
     </div>
+    <p class="cta"><a class="btn primary" href="#join-ja">Join the closed test</a></p>
   </section>
   <section class="part" aria-label="Why">
     <p class="part-label">Why</p>
@@ -92,7 +94,8 @@
         <p>撮る秒数とインターバルの間隔を決めておけば、あとはアプリが自動で撮ってくれます。</p>
         <p>ナビアプリを使っているときは、カメラを画面のすみに小窓で出しておけるので、いつ撮るかも横目で確認できます。</p>
       </div>
-      <figure class="shot">
+      <figure class="shot carousel">
+        <a class="slide tall video" href="videos/ride.mp4" aria-label="サンプル動画：自転車で川沿いを走りながら撮ったスナップムービー（押すと音ありで再生）"><video src="videos/ride.mp4" poster="videos/ride.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="sound-hint" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 9.5h3.2L11.5 6v12l-4.3-3.5H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M15.5 9.5l5 5M20.5 9.5l-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></a>
         <a class="slide tall" href="images/full/store_03_interval.jpg"><img src="images/store_03_interval.jpg" alt="走りながら、一定のペースで撮り続ける" loading="lazy"></a>
       </figure>
     </article>
@@ -150,6 +153,23 @@
       </div>
     </article>
   </section>
+  <section class="part join" id="join-ja" aria-label="Join">
+    <p class="part-label">Join</p>
+    <p class="part-sub">クローズドテストに参加する</p>
+    <div class="prose">
+    <p class="voice">「ちょっと使ってみたい」</p>
+    <p>今は Google Play のクローズドテスト中です。<br>
+        Android 10 以降のスマホで使えます。</p>
+    <p>開発中なので、うまく動かないところがあるかもしれません。<br>
+        気づいたことは、アプリのメニューの Send feedback から教えてもらえるとうれしいです。</p>
+    </div>
+    <ol class="join-steps">
+      <li><p>Google グループ「eyemypace-testers」に参加します。</p><a class="btn" href="https://groups.google.com/g/eyemypace-testers" target="_blank" rel="noopener">Join the group</a></li>
+      <li><p>テスト参加のページで「テスターになる」を押します。</p><a class="btn" href="https://play.google.com/apps/testing/com.hamapublic.eyemypace" target="_blank" rel="noopener">Become a tester</a></li>
+      <li><p>Google Play からインストールします。</p><a class="btn" href="https://play.google.com/store/apps/details?id=com.hamapublic.eyemypace" target="_blank" rel="noopener">Get it on Google Play</a></li>
+    </ol>
+    <p class="join-note">グループに参加する Google アカウントと、Google Play で使うアカウントは同じものにしてください。</p>
+  </section>
 </section>
 
 <section id="en" lang="en" class="lang-section">
@@ -163,6 +183,7 @@
         just shoot what you see, whenever you feel like it, and it comes together as a playful movie.</p>
     <p>The goal was a camera that strings together the moments that felt good to you, and leaves you feeling full 🌕️</p>
     </div>
+    <p class="cta"><a class="btn primary" href="#join-en">Join the closed test</a></p>
   </section>
   <section class="part" aria-label="Why">
     <p class="part-label">Why</p>
@@ -207,7 +228,8 @@
         <p>Set how long each shot is and the interval between them, and the app does the shooting for you.</p>
         <p>While you’re using a navigation app, you can keep the camera in a small window in the corner of the screen, so you can check when it’s about to shoot out of the corner of your eye.</p>
       </div>
-      <figure class="shot">
+      <figure class="shot carousel">
+        <a class="slide tall video" href="videos/ride.mp4" aria-label="Sample movie: a snap movie shot while riding a bike along the river (tap to play with sound)"><video src="videos/ride.mp4" poster="videos/ride.jpg" muted loop playsinline preload="none" aria-hidden="true"></video><span class="sound-hint" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 9.5h3.2L11.5 6v12l-4.3-3.5H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M15.5 9.5l5 5M20.5 9.5l-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></a>
         <a class="slide tall" href="images/full/store_03_interval.jpg"><img src="images/store_03_interval.jpg" alt="Keep shooting at a steady pace as you ride" loading="lazy"></a>
       </figure>
     </article>
@@ -264,6 +286,23 @@
         <p>I’d be glad if you could tell me the details.</p>
       </div>
     </article>
+  </section>
+  <section class="part join" id="join-en" aria-label="Join">
+    <p class="part-label">Join</p>
+    <p class="part-sub">Join the closed test</p>
+    <div class="prose">
+    <p class="voice">“I’d like to give it a try.”</p>
+    <p>eyemypace is in a closed test on Google Play right now.<br>
+        It works on phones with Android 10 or later.</p>
+    <p>It’s still in development, so some things may not work well.<br>
+        If you notice anything, I’d be glad if you told me via Send feedback in the app’s menu.</p>
+    </div>
+    <ol class="join-steps">
+      <li><p>Join the Google Group “eyemypace-testers.”</p><a class="btn" href="https://groups.google.com/g/eyemypace-testers" target="_blank" rel="noopener">Join the group</a></li>
+      <li><p>On the testing page, tap “Become a tester.”</p><a class="btn" href="https://play.google.com/apps/testing/com.hamapublic.eyemypace" target="_blank" rel="noopener">Become a tester</a></li>
+      <li><p>Install it from Google Play.</p><a class="btn" href="https://play.google.com/store/apps/details?id=com.hamapublic.eyemypace" target="_blank" rel="noopener">Get it on Google Play</a></li>
+    </ol>
+    <p class="join-note">Please use the same Google account for the group and for Google Play.</p>
   </section>
 </section>
 
@@ -401,6 +440,22 @@
       dotsFor(fig, dots, slides.length, function (i) { return slides[i]; });
     });
 
+    // サンプル動画のカード：画面に半分以上見えている間だけ、音なしでくり返し再生する（動きを減らす設定のときは最初の絵のまま）
+    var cardVideos = Array.prototype.slice.call(document.querySelectorAll('.slide.video video'));
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var visible = new Set();
+    function watchCards() {
+      if (reduceMotion) return;
+      cardVideos.forEach(function (v) { if (visible.has(v)) { v.play().catch(function () {}); } else { v.pause(); } });
+    }
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) { visible.add(en.target); } else { visible.delete(en.target); } });
+        if (document.querySelector('.viewer').hidden) watchCards();
+      }, { threshold: 0.5 });
+      cardVideos.forEach(function (v) { io.observe(v); });
+    }
+
     // 全画面
     var viewer = document.querySelector('.viewer');
     var track = viewer.querySelector('.viewer-track');
@@ -412,26 +467,49 @@
       slides.forEach(function (a) {
         var page = document.createElement('div');
         page.className = 'viewer-page';
-        var img = document.createElement('img');
-        img.src = a.getAttribute('href');
-        img.alt = a.querySelector('img').alt;
-        page.appendChild(img);
+        if (a.classList.contains('video')) {
+          // サンプル動画：全画面では音ありで、再生の操作を出す
+          var v = document.createElement('video');
+          v.src = a.getAttribute('href');
+          v.controls = true;
+          v.playsInline = true;
+          v.setAttribute('playsinline', '');
+          v.setAttribute('aria-label', a.getAttribute('aria-label'));
+          page.appendChild(v);
+        } else {
+          var img = document.createElement('img');
+          img.src = a.getAttribute('href');
+          img.alt = a.querySelector('img').alt;
+          page.appendChild(img);
+        }
         track.appendChild(page);
       });
+      cardVideos.forEach(function (v) { v.pause(); });
       vdots.hidden = slides.length < 2;
       lastFocus = document.activeElement;
       viewer.hidden = false;
       document.documentElement.classList.add('viewing');
       track.scrollLeft = track.clientWidth * index;
       dotsFor(track, vdots, slides.length, function (i) { return track.children[i]; });
+      playCurrent();
       viewer.querySelector('.viewer-close').focus();
       history.pushState({ viewer: true }, '');
     }
+    // 全画面で今見ているページの動画だけを流し、ほかは止める
+    function playCurrent() {
+      var i = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+      Array.prototype.forEach.call(track.querySelectorAll('video'), function (v) {
+        if (v.closest('.viewer-page') === track.children[i]) { v.play().catch(function () {}); } else { v.pause(); }
+      });
+    }
+    var settle = null;
+    track.addEventListener('scroll', function () { clearTimeout(settle); settle = setTimeout(playCurrent, 150); }, { passive: true });
     function close(fromHistory) {
       if (viewer.hidden) return;
       viewer.hidden = true;
       document.documentElement.classList.remove('viewing');
       track.innerHTML = '';
+      watchCards();
       if (lastFocus) lastFocus.focus();
       if (!fromHistory && history.state && history.state.viewer) history.back();
     }
@@ -442,8 +520,8 @@
         open(fig, Array.prototype.indexOf.call(fig.querySelectorAll('.slide'), a));
       });
     });
-    // 画像の外・画像そのもののタップ・✕・Esc・戻るで閉じる（左右に送るスワイプでは閉じない）
-    viewer.addEventListener('click', function (e) { if (!e.target.closest('.shot-dots')) close(false); });
+    // 画像の外・画像そのもののタップ・✕・Esc・戻るで閉じる（左右に送るスワイプでは閉じない。動画の上のタップは再生の操作に使う）
+    viewer.addEventListener('click', function (e) { if (!e.target.closest('.shot-dots, video')) close(false); });
     document.addEventListener('keydown', function (e) {
       if (viewer.hidden) return;
       if (e.key === 'Escape') close(false);
