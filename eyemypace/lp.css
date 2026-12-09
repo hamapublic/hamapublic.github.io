@@ -202,9 +202,7 @@ body { overflow-x: clip; }   /* 画面の幅いっぱいの面で、横のスク
 }
 .btn:hover { background: #4A4A4A; }
 @media (max-width: 480px) {
-  .join-steps li { padding-left: 56px; }
-  .join-steps li::before { left: 18px; }
-  .join-steps li { padding-right: 16px; }
+  .join-steps li { padding: 18px 16px; }
   .join-steps .btn { font-size: min(15px, 3.8vw); padding: 8px 12px; letter-spacing: 0; }
 }
 .btn { white-space: nowrap; }
@@ -213,17 +211,24 @@ body { overflow-x: clip; }   /* 画面の幅いっぱいの面で、横のスク
 .cta { margin: 40px 0 0; }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-.join-steps { list-style: none; counter-reset: step; padding: 0; margin: 48px auto 0; max-width: var(--measure); }
+/* 3つの選択肢に見えないよう、「Step 1」の見出しと、カードの間の ↓ でつながった手順に見せる */
+.join-flow { max-width: var(--measure); margin: 48px auto 0; }
+.join-steps { list-style: none; counter-reset: step; padding: 0; margin: 0; }
 .join-steps li {
   counter-increment: step; position: relative;
-  background: #262626; border-radius: 14px; padding: 20px 20px 20px 64px; margin: 0 0 12px;
+  background: #262626; border-radius: 14px; padding: 20px; margin: 0 0 40px;
 }
+.join-steps li:last-child { margin-bottom: 0; }
 .join-steps li::before {
-  content: counter(step, decimal-leading-zero); position: absolute; left: 20px; top: 20px;
-  font-family: "Doto", sans-serif; font-weight: 800; font-size: 20px; line-height: 1.6; color: var(--accent);
+  content: "Step " counter(step); display: block; margin: 0 0 6px;
+  font-family: "Doto", sans-serif; font-weight: 800; font-size: 18px; line-height: 1.6; color: var(--accent);
 }
-.join-steps p { margin: 0 0 14px; color: var(--text); font-size: 14px; line-height: 1.8; }
-.join-note { max-width: var(--measure); margin: 20px auto 0; color: var(--sub); font-size: 14px; line-height: 1.8; }
+/* カードの間の下向きの矢印（細い線とくの字） */
+.join-steps li:not(:last-child)::after {
+  content: ""; position: absolute; left: 50%; bottom: -30px; width: 10px; height: 10px; margin-left: -5px;
+  border-right: 2px solid #5A5A5A; border-bottom: 2px solid #5A5A5A; transform: rotate(45deg);
+}
+.join-note { margin: 20px 0 0; color: var(--sub); font-size: 14px; line-height: 1.8; }
 
 /* ── 終わり ── */
 /* 左に開発者からの小さなメッセージ、右にリンクとコピーライト（スマホの幅では、メッセージの下にリンクを左揃えで） */
@@ -304,12 +309,11 @@ html { scroll-behavior: smooth; }
   .part[aria-label="Stance"] > .part-label, .part[aria-label="Stance"] > .part-sub { grid-column: 1 / -1; }
   .part[aria-label="Stance"] > .part-sub { margin-bottom: 72px; }
   .part[aria-label="Stance"] > .feature { margin-top: 0; }
-  /* Join：見出しと一言は上に真ん中で、その下に本文を左・ステップを右に */
+  /* Join：見出しと一言は上に真ん中で、その下に本文を左・ステップ（縦に並べて下向きの矢印）を右に */
   .part.join { display: grid; grid-template-columns: 1fr 1fr; column-gap: 96px; align-items: start; }
   .part.join > .part-label, .part.join > .part-sub { grid-column: 1 / -1; }
-  .part.join > .prose { grid-column: 1; grid-row: 3 / span 2; margin: 56px 0 0; }
-  .part.join > .join-steps { grid-column: 2; grid-row: 3; margin: 56px 0 0; max-width: none; }
-  .part.join > .join-note { grid-column: 2; grid-row: 4; margin: 20px 0 0; max-width: none; }
+  .part.join > .prose { grid-column: 1; grid-row: 3; margin: 56px 0 0; }
+  .part.join > .join-flow { grid-column: 2; grid-row: 3; margin: 56px 0 0; max-width: none; }
   .part .prose + .feature { margin-top: 112px; }
 
   /* What（見出しのラベルは付けない）：キャッチコピーと本文を左、ページの先頭の画像を右に */
