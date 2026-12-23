@@ -184,7 +184,7 @@ html.viewing { overflow: hidden; }
 .part .prose + .feature { margin-top: 88px; }
 .part .feature .num { margin-bottom: 18px; }
 
-/* ── クローズドテストへの招待（ページの先頭のボタンと、いちばん下の Join の章） ── */
+/* ── クローズドテストへの招待（ページの先頭と最後のボタンと、先頭のすぐ下の Join の章） ── */
 /* Join の章は、画面の幅いっぱいの一段明るい面に載せて、ほかの章と分ける（中のカードはさらに一段明るく） */
 .part.join {
   padding: 112px 0; background: #141414;
@@ -209,6 +209,8 @@ body { overflow-x: clip; }   /* 画面の幅いっぱいの面で、横のスク
 .btn.primary { background: var(--accent); color: #000; min-height: 48px; padding: 8px 28px; }
 .btn.primary:hover { background: #ffe14d; }
 .cta { margin: 40px 0 0; }
+/* 最後まで読んだ人のためのボタン（Stance の下。上の Join の章へ戻る）。真ん中に置く */
+.cta.end { margin-top: 96px; text-align: center; grid-column: 1 / -1; }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 /* 3つの選択肢に見えないよう、「Step 1」の見出しと、カードの間の ↓ でつながった手順に見せる */
