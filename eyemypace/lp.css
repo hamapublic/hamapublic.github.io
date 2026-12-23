@@ -184,7 +184,7 @@ html.viewing { overflow: hidden; }
 .part .prose + .feature { margin-top: 88px; }
 .part .feature .num { margin-bottom: 18px; }
 
-/* ── クローズドテストへの招待（ページの先頭と最後のボタンと、先頭のすぐ下の Join の章） ── */
+/* ── クローズドテストへの招待（先頭のすぐ下の Join の章と、ページの最後のボタン） ── */
 /* Join の章は、画面の幅いっぱいの一段明るい面に載せて、ほかの章と分ける（中のカードはさらに一段明るく） */
 .part.join {
   padding: 112px 0; background: #141414;
@@ -208,9 +208,8 @@ body { overflow-x: clip; }   /* 画面の幅いっぱいの面で、横のスク
 .btn { white-space: nowrap; }
 .btn.primary { background: var(--accent); color: #000; min-height: 48px; padding: 8px 28px; }
 .btn.primary:hover { background: #ffe14d; }
-.cta { margin: 40px 0 0; }
 /* 最後まで読んだ人のためのボタン（Stance の下。上の Join の章へ戻る）。真ん中に置く */
-.cta.end { margin-top: 96px; text-align: center; grid-column: 1 / -1; }
+.cta.end { margin: 96px 0 0; text-align: center; grid-column: 1 / -1; }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 /* 3つの選択肢に見えないよう、「Step 1」の見出しと、カードの間の ↓ でつながった手順に見せる */
@@ -321,11 +320,10 @@ html { scroll-behavior: smooth; }
   /* What（見出しのラベルは付けない）：キャッチコピーと本文を左、ページの先頭の画像を右に */
   .part.what {
     display: grid; grid-template-columns: 1fr 1fr; column-gap: 96px;
-    grid-template-areas: ". shot" "title shot" "prose shot" "cta shot" ". shot";
-    grid-template-rows: 1fr auto auto auto 1fr;   /* 見出しと本文を、画像の高さの中で上下の真ん中に */
+    grid-template-areas: ". shot" "title shot" "prose shot" ". shot";
+    grid-template-rows: 1fr auto auto 1fr;   /* 見出しと本文を、画像の高さの中で上下の真ん中に */
   }
   .part.what > .tagline { grid-area: title; font-size: 40px; }
   .part.what > .prose { grid-area: prose; }
-  .part.what > .cta { grid-area: cta; }
   .part.what > .shot.lead-shot { grid-area: shot; margin: 0; align-self: center; }
 }
